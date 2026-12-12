@@ -114,28 +114,20 @@ class LicenseKey {
     /**
      * @param $serial
      * @param $format
-     * @param $length
      *
      * @return string
      */
-    function formatLicense($serial, $format, $length) {
+    function formatLicense($serial, $format): string {
 
-        $farray = str_split($format);
-        $sarray = str_split($serial);
-        $s0 = $farray[0];
-        $s1 = $farray[1] . $s0;
-        $s2 = $farray[2] . $s1;
-        $s3 = $farray[3] . $s2;
-        $s4 = $farray[4] . $s3;
-        $scount = $length;
-        $sformated = "";
-        for ($i = 0; $i < $scount; $i++) {
-            if ($i == $s0 || $i == $s1 || $i == $s2 || $i == $s3 || $i == $s4)
-                $sformated .= "-";
-            $sformated .= $sarray[$i];
+        $segments = [];
+        $offset = 0;
+
+        foreach (str_split($format) as $segmentLength) {
+
+            $segments[] = substr($serial, $offset, (int) $segmentLength);
+            $offset += (int) $segmentLength;
         }
-        if (defined('LKM_DEBUG')) echo " $serial FORMATED AS $sformated<br/>";
 
-        return $sformated;
+        return implode('-', $segments);
     }
 }
